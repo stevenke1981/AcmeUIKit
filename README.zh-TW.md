@@ -94,7 +94,8 @@ cargo test --workspace
 ```
 
 CI 與本機指令都以 `rust-toolchain.toml` 為唯一工具鏈來源，保留專案現有的
-nightly 設定，並在 CI 印出實際使用的編譯器與 Cargo 版本。
+nightly 並鎖定日期，避免新版編譯器或 Clippy 讓 CI 突然失敗；升級時請主動修改日期。
+CI 會印出實際使用的編譯器與 Cargo 版本。
 `crates/acme-ui/tests/pure_logic.rs` 不會開啟視窗，也不需要顯示伺服器，
 完整 workspace 指令也會建置 Gallery 的 GPUI 平台後端，仍需安裝原生建置與連結套件。
 
