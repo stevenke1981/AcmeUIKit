@@ -98,7 +98,8 @@ cargo test --workspace
 ```
 
 CI and local commands use `rust-toolchain.toml` as the single toolchain source.
-The project retains nightly; CI logs the selected compiler and Cargo versions.
+The project pins a dated nightly so new compiler or Clippy releases cannot break CI;
+update the date deliberately. CI logs the selected compiler and Cargo versions.
 The tests in `crates/acme-ui/tests/pure_logic.rs` do not open a window or require
 a display server. Full workspace commands also build Gallery's GPUI platform
 backend and require native build/link packages.
